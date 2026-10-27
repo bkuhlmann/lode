@@ -41,10 +41,7 @@ RSpec.describe Lode::Configuration do
 
     it "answers store in default mode" do
       store = configuration.store_for path
-
-      expect(store.inspect).to match(
-        /@filename=#{path.inspect}.+@ultra_safe=false.+@thread_safe=false.+/
-      )
+      expect(store.inspect).to match(/@filename="#{path}".+@ultra_safe=false.+@thread_safe=false.+/)
     end
   end
 

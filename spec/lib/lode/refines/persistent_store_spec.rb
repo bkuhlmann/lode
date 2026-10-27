@@ -14,10 +14,7 @@ RSpec.describe Lode::Refines::PersistentStore do
   describe ".with" do
     it "answers instance in default mode" do
       store = PStore.with path
-
-      expect(store.inspect).to match(
-        /@filename=#{path.inspect}.+@ultra_safe=false.+@thread_safe=false.+/
-      )
+      expect(store.inspect).to match(/@filename="#{path}".+@ultra_safe=false.+@thread_safe=false.+/)
     end
 
     it "answers instance in thread safe mode" do
@@ -32,10 +29,7 @@ RSpec.describe Lode::Refines::PersistentStore do
 
     it "answers instance in maximum safety mode" do
       store = PStore.with path, mode: :max
-
-      expect(store.inspect).to match(
-        /@filename=#{path.inspect}.+@ultra_safe=true.+@thread_safe=true.+/
-      )
+      expect(store.inspect).to match(/@filename="#{path}".+@ultra_safe=true.+@thread_safe=true.+/)
     end
 
     it "fails with invalid mode" do
