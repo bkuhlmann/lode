@@ -39,7 +39,7 @@ RSpec.describe Lode::Tables::Abstract do
         expectation = proc { table.create record }
 
         expect(&expectation).to raise_error(
-          NoMethodError,
+          AbstractMethodError,
           /#primary_id \[\[:req, :record\], \[:key, :key\]\]` must be implemented./
         )
       end
@@ -52,7 +52,7 @@ RSpec.describe Lode::Tables::Abstract do
         expectation = proc { table.update record }
 
         expect(&expectation).to raise_error(
-          NoMethodError,
+          AbstractMethodError,
           /#primary_id \[\[:req, :record\], \[:key, :key\]\]` must be implemented./
         )
       end
@@ -65,7 +65,7 @@ RSpec.describe Lode::Tables::Abstract do
         expectation = proc { table.upsert record }
 
         expect(&expectation).to raise_error(
-          NoMethodError,
+          AbstractMethodError,
           /#upsert \[\[:req, :record\], \[:key, :key\]\]` must be implemented./
         )
       end

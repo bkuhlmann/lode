@@ -48,7 +48,7 @@ module Lode
       end
 
       def upsert record, key: primary_key
-        fail NoMethodError,
+        fail AbstractMethodError,
              "`#{self.class}##{__method__} #{method(__method__).parameters}` must be implemented."
       end
 
@@ -65,7 +65,7 @@ module Lode
       attr_reader :store, :key, :setting, :records
 
       def primary_id record, key: primary_key
-        fail NoMethodError,
+        fail AbstractMethodError,
              "`#{self.class}##{__method__} #{method(__method__).parameters}` must be implemented."
       end
 
